@@ -15,9 +15,10 @@
         "--shm-size=8g",
         "--ipc=host"
     ],
-    "mounts": [
-    "source=/media/bunty/Bunty/ubuntu_files/mmdetection3d-data,target=/mmdetection3d/dataset,type=bind"
-    ],
+    // "mounts": [
+    // "source=/ubuntu_files/mmdetection3d-data,target=/mmdetection3d/dataset,type=bind"
+    // ],
+    // mount the path of your dataset here
     "customizations": {
         "vscode": {
             "settings": {
