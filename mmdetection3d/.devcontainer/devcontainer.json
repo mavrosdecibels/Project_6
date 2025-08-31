@@ -4,30 +4,26 @@
         "dockerfile": "../docker/Dockerfile",
         "context": "..",
         "args": {
-            "PYTORCH": "2.6.0",
-            "CUDA": "12.6",
-            "CUDNN": "9"
+            "BASE_IMAGE": "nvcr.io/nvidia/l4t-pytorch:r35.2.1-pth2.0-py3",
+            "PYTORCH": "2.0.0",
+            "CUDA": "11.4",
+            "CUDNN": "8"
         }
     },
     "runArgs": [
+        "--runtime=nvidia",
         "--gpus",
         "all",
         "--shm-size=8g",
         "--ipc=host"
     ],
-    // "mounts": [
-    // "source=/ubuntu_files/mmdetection3d-data,target=/mmdetection3d/dataset,type=bind"
-    // ],
-    // mount the path of your dataset here
     "customizations": {
         "vscode": {
             "settings": {
-
-                
-                "python.defaultInterpreterPath": "/opt/conda/bin/python",
+                "python.defaultInterpreterPath": "/usr/bin/python3",
                 "python.linting.enabled": true,
-                "python.formatting.autopep8Path": "/opt/conda/bin/autopep8",
-                "python.linting.pylintPath": "/opt/conda/bin/pylint"
+                "python.formatting.autopep8Path": "/usr/local/bin/autopep8",
+                "python.linting.pylintPath": "/usr/local/bin/pylint"
             },
             "extensions": [
                 "ms-python.python",
@@ -38,4 +34,4 @@
     "workspaceMount": "source=${localWorkspaceFolder},target=/mmdetection3d,type=bind,consistency=cached",
     "workspaceFolder": "/mmdetection3d",
     "remoteUser": "root"
-}   
+}
